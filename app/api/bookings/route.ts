@@ -37,6 +37,7 @@ export async function POST(req: NextRequest) {
   const payment_method = formData.get('payment_method') as string
   const deposit_amount = parseFloat(formData.get('deposit_amount') as string)
   const sms_consent = formData.get('sms_consent') === 'true'
+  const sms_consent_at = formData.get('sms_consent_at') as string | null
   const images = formData.getAll('images') as File[]
 
   const { data: booking, error } = await sb
@@ -53,6 +54,7 @@ export async function POST(req: NextRequest) {
       payment_status: payment_method === 'stripe' ? 'deposit_paid' : 'unpaid',
       deposit_amount,
       sms_consent,
+      sms_consent_at: sms_consent ? (sms_consent_at || new Date().toISOString()) : null,
       status: 'pending',
       final_price: null,
     })

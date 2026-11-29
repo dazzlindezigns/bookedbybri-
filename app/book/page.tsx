@@ -102,6 +102,7 @@ export default function BookPage() {
       formData.append('payment_method', paymentMethod)
       formData.append('deposit_amount', String(depositAmount))
       formData.append('sms_consent', smsConsent ? 'true' : 'false')
+      if (smsConsent) formData.append('sms_consent_at', new Date().toISOString())
       inspoFiles.forEach((f) => formData.append('images', f))
 
       const res = await fetch('/api/bookings', { method: 'POST', body: formData })
@@ -354,10 +355,11 @@ export default function BookPage() {
                   className="mt-0.5 w-4 h-4 accent-[#c4658f] flex-shrink-0 cursor-pointer"
                 />
                 <label htmlFor="smsConsent" className="text-xs text-[#92400e] leading-relaxed cursor-pointer">
-                  <span className="font-semibold">Optional:</span> I agree to receive appointment-related text messages from Brizee Bri Luxe Hair Studio. Reply STOP to opt out. Msg & data rates may apply.{' '}
+                  (Optional) I agree to receive text messages from Brizee Bri Luxe Hair Studio about my booking (confirmations, reminders, and updates) and occasional promotional offers. Consent is not a condition of booking. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out at any time or HELP for help. See our{' '}
                   <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline font-medium">Privacy Policy</a>
-                  {' & '}
-                  <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline font-medium">Terms</a>.
+                  {' and '}
+                  <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline font-medium">Terms &amp; Conditions</a>.
+                  {' '}Mobile information is never shared with third parties for marketing purposes.
                 </label>
               </div>
 
