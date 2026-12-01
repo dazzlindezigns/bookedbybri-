@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
 
   const { data: booking, error } = await sb
     .from('bookings')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .insert({
       service_id,
       appointment_date,
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
       sms_consent_at: sms_consent ? (sms_consent_at || new Date().toISOString()) : null,
       status: 'pending',
       final_price: null,
-    })
+    } as any)
     .select('*, services(name)')
     .single()
 

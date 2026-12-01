@@ -32,11 +32,12 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   try {
     const { data: booking } = await sb
       .from('bookings')
-      .select('client_phone, sms_consent')
+      .select('*')
       .eq('id', params.id)
       .single()
-    if (booking?.client_phone && booking.sms_consent) {
-      await sendSms(booking.client_phone, body.trim())
+    const b = booking as { client_phone?: string; sms_consent?: boolean } | null
+    if (b?.client_phone && b.sms_consent) {
+      await sendSms(b.client_phone, body.trim())
     }
   } catch (e) { console.error('[sms] booking message:', e) }
 
