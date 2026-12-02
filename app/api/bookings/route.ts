@@ -40,9 +40,12 @@ export async function POST(req: NextRequest) {
   const sms_consent_at = formData.get('sms_consent_at') as string | null
   const images = formData.getAll('images') as File[]
 
-  const { data: booking, error } = await sb
+  // Insert core booking fields first — sms_consent columns are patched in a
+  // separate UPDATE so a Supabase schema cache lag on those columns can't
+  // block the entire booking submission.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data: booking, error } = await (sb as any)
     .from('bookings')
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .insert({
       service_id,
       appointment_date,
@@ -51,18 +54,28 @@ export async function POST(req: NextRequest) {
       client_email,
       client_phone,
       client_notes: client_notes || null,
-      payment_method: payment_method as 'stripe' | 'cashapp' | 'zelle' | 'applepay',
+      payment_method,
       payment_status: payment_method === 'stripe' ? 'deposit_paid' : 'unpaid',
       deposit_amount,
-      sms_consent,
-      sms_consent_at: sms_consent ? (sms_consent_at || new Date().toISOString()) : null,
       status: 'pending',
       final_price: null,
-    } as any)
+    })
     .select('*, services(name)')
     .single()
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+  // Patch sms_consent separately — if schema cache doesn't have the column yet
+  // this will fail silently rather than blocking the booking.
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await (sb as any).from('bookings').update({
+      sms_consent,
+      sms_consent_at: sms_consent ? (sms_consent_at || new Date().toISOString()) : null,
+    }).eq('id', booking.id)
+  } catch (e) {
+    console.error('[bookings] sms_consent patch failed (schema cache?):', e)
+  }
 
   if (images.length > 0) {
     for (const file of images) {
