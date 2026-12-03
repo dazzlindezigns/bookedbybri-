@@ -71,16 +71,9 @@ export default async function HomePage() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0f0f0f]/90 backdrop-blur-xl border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 flex-shrink-0 group">
-            <div
-              className="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0"
-              style={{ boxShadow: '0 0 0 1.5px rgba(200,204,216,0.25), 0 0 16px 2px rgba(255,171,221,0.1)' }}
-            >
-              <Image src="/logo.png" alt="BB" width={40} height={40} className="object-contain" />
-            </div>
-            <div className="hidden sm:block">
-              <p className="font-cormorant font-semibold text-white text-sm leading-tight tracking-wide">Brizee Bri</p>
-              <p className="text-[9px] uppercase tracking-[0.25em] text-[#c8ccd8]/60 leading-tight">Luxe Hair Studio</p>
+          <Link href="/" className="flex items-center flex-shrink-0">
+            <div className="bg-white rounded-xl px-2 py-1 flex items-center justify-center" style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.3)' }}>
+              <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={120} height={48} className="h-10 w-auto object-contain" />
             </div>
           </Link>
 
@@ -127,11 +120,8 @@ export default async function HomePage() {
             <div className="flex flex-col gap-8 text-center lg:text-left items-center lg:items-start">
               {/* Logo — mobile only */}
               <div className="flex lg:hidden">
-                <div className="relative">
-                  <div className="absolute inset-0 rounded-full glow-pulse" style={{ background: 'radial-gradient(circle, rgba(255,171,221,0.18) 0%, transparent 70%)', filter: 'blur(40px)', transform: 'scale(1.4)' }} />
-                  <div className="relative rounded-full" style={{ width: 160, height: 160, boxShadow: '0 0 0 1.5px rgba(200,204,216,0.3), 0 0 0 4px rgba(255,171,221,0.08), 0 0 60px 10px rgba(255,171,221,0.12)' }}>
-                    <Image src="/logo.png" alt="Brizee Bri Luxe Hair Studio" width={160} height={160} className="object-contain drop-shadow-2xl" priority />
-                  </div>
+                <div className="bg-white rounded-2xl px-4 py-3" style={{ boxShadow: '0 8px 40px rgba(255,171,221,0.2), 0 4px 16px rgba(0,0,0,0.3)' }}>
+                  <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={240} height={96} className="h-24 w-auto object-contain" priority />
                 </div>
               </div>
 
@@ -187,30 +177,16 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Right — BB logo with premium ring */}
+            {/* Right — Full logo */}
             <div className="hidden lg:flex items-center justify-center">
               <div className="relative">
-                {/* Outer atmospheric glow */}
-                <div className="absolute inset-0 rounded-full glow-pulse" style={{ background: 'radial-gradient(circle, rgba(255,171,221,0.14) 0%, transparent 65%)', filter: 'blur(60px)', transform: 'scale(1.5)' }} />
-                {/* Silver spinning ring */}
+                {/* Atmospheric pink glow behind the card */}
+                <div className="absolute inset-0 glow-pulse" style={{ background: 'radial-gradient(ellipse, rgba(255,171,221,0.2) 0%, transparent 70%)', filter: 'blur(60px)', transform: 'scale(1.4)' }} />
                 <div
-                  className="absolute inset-0 rounded-full spin-slow"
-                  style={{
-                    background: 'conic-gradient(from 0deg, transparent 0%, rgba(200,204,216,0.4) 20%, transparent 40%, rgba(255,171,221,0.3) 60%, transparent 80%, rgba(200,204,216,0.4) 100%)',
-                    transform: 'scale(1.12)',
-                    borderRadius: '50%',
-                  }}
-                />
-                {/* Logo container */}
-                <div
-                  style={{
-                    width: 360, height: 360, borderRadius: '50%',
-                    background: 'radial-gradient(circle at 40% 35%, rgba(255,171,221,0.08) 0%, rgba(200,204,216,0.03) 50%, transparent 70%)',
-                    boxShadow: '0 0 0 1px rgba(200,204,216,0.2), 0 0 0 8px rgba(255,171,221,0.05), 0 0 100px 30px rgba(255,171,221,0.08), inset 0 0 60px rgba(200,204,216,0.03)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}
+                  className="relative bg-white rounded-3xl px-8 py-6"
+                  style={{ boxShadow: '0 20px 80px rgba(255,171,221,0.25), 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(200,204,216,0.15)' }}
                 >
-                  <Image src="/logo.png" alt="Brizee Bri Luxe Hair Studio" width={300} height={300} className="object-contain drop-shadow-2xl" priority />
+                  <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={420} height={280} className="w-[360px] h-auto object-contain" priority />
                 </div>
               </div>
             </div>
@@ -505,20 +481,12 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             {/* Brand */}
             <div className="lg:col-span-1">
-              <div className="flex items-center gap-3 mb-5">
-                {/* Fixed: no white bg — matches nav logo */}
-                <div
-                  className="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0"
-                  style={{ boxShadow: '0 0 0 1px rgba(200,204,216,0.2)' }}
-                >
-                  <Image src="/logo.png" alt="BB" width={40} height={40} className="object-contain" />
-                </div>
-                <div>
-                  <p className="font-cormorant font-semibold text-white text-sm leading-tight tracking-wide">Brizee Bri</p>
-                  <p className="text-[9px] uppercase tracking-[0.25em] text-[#c8ccd8]/50 leading-tight">Luxe Hair Studio</p>
+              <div className="mb-5">
+                <div className="bg-white rounded-xl px-2 py-1 inline-flex" style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.3)' }}>
+                  <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={120} height={48} className="h-10 w-auto object-contain" />
                 </div>
               </div>
-              <p className="font-cormorant italic text-[#ffabdd]/70 text-sm mb-5">Luxury Hair. Flawless Finish.</p>
+              <p className="font-cormorant italic text-[#ffabdd]/70 text-sm mb-5">Pflugerville, TX · By Appointment Only</p>
               <div className="flex gap-2.5">
                 <a href={`https://instagram.com/${instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer"
                   className="w-8 h-8 rounded-full bg-white/4 border border-white/8 flex items-center justify-center hover:border-[#c8ccd8]/30 hover:bg-white/8 transition-all">
