@@ -72,8 +72,8 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center flex-shrink-0">
-            <div className="bg-white rounded-xl px-2 py-1 flex items-center justify-center" style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.3)' }}>
-              <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={120} height={48} className="h-10 w-auto object-contain" />
+            <div className="rounded-xl px-2 py-1 flex items-center justify-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #ffe8f4, #ffd6ed)' }}>
+              <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={120} height={48} className="h-10 w-auto object-contain" style={{ mixBlendMode: 'multiply' }} />
             </div>
           </Link>
 
@@ -120,8 +120,8 @@ export default async function HomePage() {
             <div className="flex flex-col gap-8 text-center lg:text-left items-center lg:items-start">
               {/* Logo — mobile only */}
               <div className="flex lg:hidden">
-                <div className="bg-white rounded-2xl px-4 py-3" style={{ boxShadow: '0 8px 40px rgba(255,171,221,0.2), 0 4px 16px rgba(0,0,0,0.3)' }}>
-                  <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={240} height={96} className="h-24 w-auto object-contain" priority />
+                <div className="rounded-2xl px-5 py-4 overflow-hidden" style={{ background: 'linear-gradient(135deg, #ffe8f4, #ffd6ed)', boxShadow: '0 8px 40px rgba(255,171,221,0.3)' }}>
+                  <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={240} height={96} className="h-24 w-auto object-contain" style={{ mixBlendMode: 'multiply' }} priority />
                 </div>
               </div>
 
@@ -183,10 +183,10 @@ export default async function HomePage() {
                 {/* Atmospheric pink glow behind the card */}
                 <div className="absolute inset-0 glow-pulse" style={{ background: 'radial-gradient(ellipse, rgba(255,171,221,0.2) 0%, transparent 70%)', filter: 'blur(60px)', transform: 'scale(1.4)' }} />
                 <div
-                  className="relative bg-white rounded-3xl px-8 py-6"
-                  style={{ boxShadow: '0 20px 80px rgba(255,171,221,0.25), 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(200,204,216,0.15)' }}
+                  className="relative rounded-3xl px-10 py-8 overflow-hidden"
+                  style={{ background: 'linear-gradient(135deg, #ffe8f4 0%, #ffd6ed 60%, #ffc8e6 100%)', boxShadow: '0 20px 80px rgba(255,171,221,0.3), 0 8px 32px rgba(0,0,0,0.3)' }}
                 >
-                  <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={420} height={280} className="w-[360px] h-auto object-contain" priority />
+                  <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={420} height={280} className="w-[360px] h-auto object-contain" style={{ mixBlendMode: 'multiply' }} priority />
                 </div>
               </div>
             </div>
@@ -482,8 +482,8 @@ export default async function HomePage() {
             {/* Brand */}
             <div className="lg:col-span-1">
               <div className="mb-5">
-                <div className="bg-white rounded-xl px-2 py-1 inline-flex" style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.3)' }}>
-                  <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={120} height={48} className="h-10 w-auto object-contain" />
+                <div className="rounded-xl px-2 py-1 inline-flex overflow-hidden" style={{ background: 'linear-gradient(135deg, #ffe8f4, #ffd6ed)' }}>
+                  <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={120} height={48} className="h-10 w-auto object-contain" style={{ mixBlendMode: 'multiply' }} />
                 </div>
               </div>
               <p className="font-cormorant italic text-[#ffabdd]/70 text-sm mb-5">Pflugerville, TX · By Appointment Only</p>
