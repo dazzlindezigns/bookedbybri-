@@ -86,15 +86,15 @@ export default async function HomePage() {
 
       {/* ── Nav ── */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-xl border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center flex-shrink-0">
             <Image
               src="/logo.png"
               alt="Brizee Bri Luxe Hair Studio"
-              width={140}
-              height={56}
-              className="h-14 w-auto object-contain"
+              width={180}
+              height={72}
+              className="h-16 sm:h-20 w-auto object-contain"
               priority
             />
           </Link>
@@ -129,26 +129,28 @@ export default async function HomePage() {
       </nav>
 
       {/* ── Hero Banner ── */}
-      <section className="relative w-full overflow-hidden" style={{ minHeight: '90vh', paddingTop: 64 }}>
-        <div className="relative w-full h-full" style={{ minHeight: 'calc(90vh - 64px)' }}>
+      <section className="relative w-full overflow-hidden" style={{ paddingTop: 80 }}>
+        <div className="relative w-full" style={{ minHeight: 'clamp(420px, 75vw, 90vh)' }}>
           <Image
             src="/hero-banner.png"
             alt="Brizee Bri Luxe Hair Studio — Luxury Hair. Flawless Finish."
             fill
-            className="object-cover object-left-top"
+            className="object-cover object-center sm:object-left-top"
             priority
             sizes="100vw"
           />
+          {/* Dark overlay for mobile readability */}
+          <div className="absolute inset-0 bg-black/30 sm:bg-transparent pointer-events-none" />
           {/* Bottom gradient for smooth transition */}
           <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none" />
           {/* Top gradient for nav readability */}
           <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-[#0a0a0a]/40 to-transparent pointer-events-none" />
 
           {/* CTA buttons overlaid at bottom */}
-          <div className="absolute bottom-10 left-0 right-0 flex flex-wrap items-center justify-center lg:justify-start gap-4 px-6 lg:px-16">
+          <div className="absolute bottom-8 sm:bottom-10 left-0 right-0 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 px-4 sm:px-6 lg:px-16">
             <Link
               href="/book"
-              className="flex items-center gap-2 bg-[#ffabdd] text-[#1a1a1a] font-bold px-8 py-4 rounded-full hover:bg-[#c4658f] hover:text-white transition-all duration-200 active:scale-95 text-sm"
+              className="flex items-center gap-2 bg-[#ffabdd] text-[#1a1a1a] font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:bg-[#c4658f] hover:text-white transition-all duration-200 active:scale-95 text-sm"
               style={{ boxShadow: '0 6px 40px rgba(255,171,221,0.4)' }}
             >
               <CalendarCheck size={16} />
@@ -156,7 +158,7 @@ export default async function HomePage() {
             </Link>
             <a
               href="#gallery"
-              className="flex items-center gap-2 border border-white/30 text-white font-semibold px-8 py-4 rounded-full hover:border-[#ffabdd]/60 hover:text-[#ffabdd] transition-all text-sm backdrop-blur-sm"
+              className="flex items-center gap-2 border border-white/30 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:border-[#ffabdd]/60 hover:text-[#ffabdd] transition-all text-sm backdrop-blur-sm"
             >
               View Our Work
             </a>
@@ -234,12 +236,12 @@ export default async function HomePage() {
             ))}
           </div>
 
-          {/* Individual services from DB */}
+          {/* Featured services from DB */}
           {services.length > 0 && (
             <div>
-              <h3 className="text-white/40 text-xs uppercase tracking-widest text-center mb-6">All Services</h3>
+              <h3 className="text-white/40 text-xs uppercase tracking-widest text-center mb-6">Featured Services</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {services.map((svc: { id: string; name: string; description: string | null; base_price: number | null; duration_minutes: number; hair_included: boolean }) => (
+                {services.slice(0, 6).map((svc: { id: string; name: string; description: string | null; base_price: number | null; duration_minutes: number; hair_included: boolean }) => (
                   <div key={svc.id}
                     className="bg-[#141414] border border-white/6 rounded-2xl p-5 flex items-center justify-between hover:border-[#ffabdd]/30 transition-all group">
                     <div className="flex-1 mr-4">
@@ -260,13 +262,19 @@ export default async function HomePage() {
                       ) : (
                         <span className="text-white/30 text-xs">Consult</span>
                       )}
-                      <Link href="/book"
+                      <Link href={`/book?service=${svc.id}`}
                         className="text-xs font-bold px-3 py-1.5 rounded-full bg-[#ffabdd]/10 text-[#ffabdd] border border-[#ffabdd]/20 hover:bg-[#ffabdd] hover:text-[#1a1a1a] transition-all">
                         Book
                       </Link>
                     </div>
                   </div>
                 ))}
+              </div>
+              <div className="text-center mt-8">
+                <Link href="/book"
+                  className="inline-flex items-center gap-2 border border-[#ffabdd]/30 text-[#ffabdd] font-semibold text-sm px-7 py-3 rounded-full hover:bg-[#ffabdd]/10 hover:border-[#ffabdd]/60 transition-all">
+                  View All Services →
+                </Link>
               </div>
             </div>
           )}
@@ -276,10 +284,6 @@ export default async function HomePage() {
       {/* ── About ── */}
       <section id="about" className="bg-[#0a0a0a] py-20 scroll-mt-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <p className="font-cormorant italic text-[#ffabdd] text-lg tracking-widest mb-2"
-            style={{ textShadow: '0 0 20px rgba(255,171,221,0.3)' }}>
-            Meet Your Stylist
-          </p>
           <h2 className="font-cormorant text-4xl lg:text-5xl font-semibold text-white mb-6 leading-tight">Your Hair, Your Crown</h2>
           <div className="h-px max-w-xs mx-auto bg-gradient-to-r from-transparent via-[#ffabdd]/40 to-transparent mb-8" />
           <p className="text-white/55 leading-relaxed text-base mb-8 max-w-2xl mx-auto">{bio}</p>
@@ -298,12 +302,12 @@ export default async function HomePage() {
       <section id="gallery" className="bg-[#0f0f0f] py-20 scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <h2 className="font-cormorant text-4xl lg:text-5xl font-semibold text-white leading-tight mb-1">
-              Featured Styles
+            <h2 className="font-cormorant italic text-4xl lg:text-5xl font-semibold text-white leading-tight mb-1">
+              Fresh Out The Chair
             </h2>
             <div className="flex items-center justify-center gap-3 mt-2">
               <div className="h-px w-16 bg-gradient-to-r from-transparent to-[#ffabdd]/40" />
-              <span className="text-[#ffabdd]/50 text-xs tracking-widest uppercase">Fresh out the chair</span>
+              <span className="text-[#ffabdd]/50 text-xs tracking-widest uppercase">Latest styles</span>
               <div className="h-px w-16 bg-gradient-to-l from-transparent to-[#ffabdd]/40" />
             </div>
           </div>
