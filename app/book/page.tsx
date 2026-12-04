@@ -54,7 +54,16 @@ export default function BookPage() {
   useEffect(() => {
     fetch('/api/services')
       .then((r) => r.ok ? r.json() : [])
-      .then((data) => setServices(Array.isArray(data) ? data : []))
+      .then((data: Service[]) => {
+        const list = Array.isArray(data) ? data : []
+        setServices(list)
+        // Pre-select service from URL param and skip to step 2
+        const preId = new URLSearchParams(window.location.search).get('service')
+        if (preId) {
+          const match = list.find((s) => s.id === preId)
+          if (match) { setSelectedService(match); setStep(2) }
+        }
+      })
     fetch('/api/settings')
       .then((r) => r.ok ? r.json() : {})
       .then((data: Record<string, string>) => {
