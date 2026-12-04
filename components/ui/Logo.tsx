@@ -7,7 +7,7 @@ export default function Logo({ size = 'md', showName = false }: LogoProps) {
   const { container, wrapper } = sizes[size]
   return (
     <div className="flex items-center gap-2">
-      <div className="flex items-center justify-center bg-white rounded-full flex-shrink-0" style={{ width: wrapper, height: wrapper }}>
+      <div className="flex items-center justify-center flex-shrink-0" style={{ width: wrapper, height: wrapper }}>
         <div className="relative" style={{ width: container, height: container }}>
           <Image src="/logo.png" alt="Brizee Bri Luxe Hair Studio" fill className="object-contain" />
         </div>
