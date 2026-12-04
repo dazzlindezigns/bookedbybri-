@@ -198,6 +198,29 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── Contact CTA ── */}
+      <section className="bg-[#0a0a0a] border-y border-[#ffabdd]/10 py-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
+          <p className="text-white/40 text-xs tracking-widest uppercase">Text or Call</p>
+          <a href="tel:+17372572749"
+            className="flex items-center gap-2 font-cormorant text-2xl font-semibold text-white/90 hover:text-[#ffabdd] transition-colors"
+            style={{ letterSpacing: '0.04em' }}>
+            (737) 257-<span className="text-[#ffabdd] font-bold">BRIZ</span>
+          </a>
+          <div className="hidden sm:block h-4 w-px bg-[#ffabdd]/20" />
+          <div className="flex gap-3">
+            <a href="tel:+17372572749"
+              className="px-5 py-2 rounded-full border border-[#ffabdd]/30 text-[#ffabdd]/80 text-sm font-medium hover:border-[#ffabdd] hover:text-[#ffabdd] transition-all">
+              Call
+            </a>
+            <a href="sms:+17372572749"
+              className="px-5 py-2 rounded-full bg-[#ffabdd]/10 text-[#ffabdd]/80 text-sm font-medium hover:bg-[#ffabdd]/20 hover:text-[#ffabdd] transition-all">
+              Text
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── Service Categories ── */}
       <section id="services" className="bg-[#0f0f0f] py-20 scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
