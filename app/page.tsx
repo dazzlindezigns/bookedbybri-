@@ -82,7 +82,7 @@ export default async function HomePage() {
   const visiblePhotos = gallery.slice(0, 6)
 
   return (
-    <div className="min-h-screen font-sans bg-[#0f0f0f]">
+    <div className="min-h-screen font-sans bg-[#0f0f0f] pb-20 lg:pb-0">
 
       {/* ── Nav ── */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-xl border-b border-white/5">
@@ -130,12 +130,12 @@ export default async function HomePage() {
 
       {/* ── Hero Banner ── */}
       <section className="relative w-full overflow-hidden" style={{ paddingTop: 80 }}>
-        <div className="relative w-full" style={{ minHeight: 'clamp(420px, 75vw, 90vh)' }}>
+        <div className="relative w-full" style={{ minHeight: 'clamp(300px, 65vw, 90vh)' }}>
           <Image
             src="/hero-banner.png"
             alt="Brizee Bri Luxe Hair Studio — Luxury Hair. Flawless Finish."
             fill
-            className="object-cover object-center sm:object-left-top"
+            className="object-cover object-left-top"
             priority
             sizes="100vw"
           />
@@ -146,8 +146,8 @@ export default async function HomePage() {
           {/* Top gradient for nav readability */}
           <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-[#0a0a0a]/40 to-transparent pointer-events-none" />
 
-          {/* CTA buttons overlaid at bottom */}
-          <div className="absolute bottom-8 sm:bottom-10 left-0 right-0 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 px-4 sm:px-6 lg:px-16">
+          {/* CTA buttons overlaid at bottom — hidden on mobile (sticky bar handles it) */}
+          <div className="absolute bottom-8 sm:bottom-10 left-0 right-0 hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-4 px-6 lg:px-16">
             <Link
               href="/book"
               className="flex items-center gap-2 bg-[#ffabdd] text-[#1a1a1a] font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:bg-[#c4658f] hover:text-white transition-all duration-200 active:scale-95 text-sm"
@@ -177,7 +177,7 @@ export default async function HomePage() {
               { icon: <ShieldCheck size={22} className="text-[#ffabdd]" />, label: 'Clean & Comfortable Studio' },
               { icon: <Heart size={22} className="text-[#ffabdd]" />, label: 'Client Focused' },
             ].map(({ icon, label }, i) => (
-              <div key={label} className="relative flex flex-col items-center gap-2 text-center px-4">
+              <div key={label} className={`relative flex flex-col items-center gap-2 text-center px-4${i === 4 ? ' col-span-2 sm:col-span-1' : ''}`}>
                 {/* Divider between items (desktop) */}
                 {i > 0 && (
                   <div className="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 w-px h-8 bg-[#ffabdd]/15" />
@@ -490,17 +490,15 @@ export default async function HomePage() {
       </footer>
 
       {/* Mobile sticky CTA */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 p-4 bg-gradient-to-t from-[#080808] via-[#080808]/90 to-transparent pointer-events-none">
-        <div className="pointer-events-auto">
-          <Link
-            href="/book"
-            className="flex items-center justify-center gap-2 w-full bg-[#ffabdd] text-[#1a1a1a] font-bold py-4 rounded-full hover:bg-[#c4658f] hover:text-white transition-all duration-200 active:scale-95 text-sm"
-            style={{ boxShadow: '0 4px 30px rgba(255,171,221,0.35)' }}
-          >
-            <CalendarCheck size={16} />
-            Book Your Appointment
-          </Link>
-        </div>
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 px-4 py-3 bg-[#080808]/95 backdrop-blur-md border-t border-white/5">
+        <Link
+          href="/book"
+          className="flex items-center justify-center gap-2 w-full bg-[#ffabdd] text-[#1a1a1a] font-bold py-3.5 rounded-full hover:bg-[#c4658f] hover:text-white transition-all duration-200 active:scale-95 text-sm"
+          style={{ boxShadow: '0 4px 30px rgba(255,171,221,0.35)' }}
+        >
+          <CalendarCheck size={16} />
+          Book Your Appointment
+        </Link>
       </div>
 
       {/* Scroll reveal */}
