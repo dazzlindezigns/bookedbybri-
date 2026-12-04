@@ -89,19 +89,14 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center flex-shrink-0">
-            <div
-              className="rounded-xl px-2 py-1 flex items-center justify-center overflow-hidden"
-              style={{ background: 'linear-gradient(135deg, #ffe8f4, #ffd6ed)' }}
-            >
-              <Image
-                src="/logo.webp"
-                alt="Brizee Bri Luxe Hair Studio"
-                width={110}
-                height={44}
-                className="h-10 w-auto object-contain"
-                style={{ mixBlendMode: 'multiply' }}
-              />
-            </div>
+            <Image
+              src="/logo.png"
+              alt="Brizee Bri Luxe Hair Studio"
+              width={140}
+              height={56}
+              className="h-14 w-auto object-contain"
+              priority
+            />
           </Link>
 
           {/* Center nav links */}
@@ -413,10 +408,9 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
             {/* Brand */}
             <div>
-              <div className="rounded-xl px-2 py-1 inline-flex overflow-hidden mb-4"
-                style={{ background: 'linear-gradient(135deg, #ffe8f4, #ffd6ed)' }}>
-                <Image src="/logo.webp" alt="Brizee Bri Luxe Hair Studio" width={110} height={44}
-                  className="h-10 w-auto object-contain" style={{ mixBlendMode: 'multiply' }} />
+              <div className="mb-4">
+                <Image src="/logo.png" alt="Brizee Bri Luxe Hair Studio" width={140} height={56}
+                  className="h-14 w-auto object-contain" />
               </div>
               <p className="font-cormorant italic text-[#ffabdd]/70 text-sm mb-1">Luxury Hair. Flawless Finish.</p>
               <div className="flex items-center gap-1.5 text-white/35 text-xs mb-4">
