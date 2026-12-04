@@ -137,13 +137,13 @@ export default async function HomePage() {
       </nav>
 
       {/* ── Hero Banner ── */}
-      <section className="relative w-full overflow-hidden" style={{ paddingTop: 80 }}>
-        <div className="relative w-full" style={{ minHeight: 'clamp(300px, 65vw, 90vh)' }}>
+      <section className="relative w-full overflow-hidden bg-[#0a0a0a]" style={{ paddingTop: 80 }}>
+        <div className="relative w-full min-h-[50vw] lg:min-h-screen">
           <Image
             src="/hero-banner.png"
             alt="Brizee Bri Luxe Hair Studio — Luxury Hair. Flawless Finish."
             fill
-            className="object-cover object-left-top"
+            className="object-contain object-top lg:object-cover lg:object-left-top"
             priority
             sizes="100vw"
           />
@@ -227,23 +227,19 @@ export default async function HomePage() {
                   src={img}
                   alt={label}
                   fill
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
                 {/* Pink border glow on hover */}
                 <div className="absolute inset-0 rounded-2xl border border-[#ffabdd]/20 group-hover:border-[#ffabdd]/60 transition-all duration-300" />
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-[#ffabdd]/0 group-hover:bg-[#ffabdd]/5 transition-all duration-300" />
-                {/* Label area */}
-                <div className="relative w-full p-4 sm:p-5 bg-gradient-to-t from-black/95 via-black/60 to-transparent">
-                  <p className="font-cormorant italic text-white text-xl sm:text-2xl lg:text-3xl font-semibold leading-tight"
-                    style={{ textShadow: '0 2px 10px rgba(0,0,0,0.8)' }}>
-                    {label}
-                  </p>
-                  <p className="text-white/50 text-xs mt-1 tracking-wide hidden sm:block">{sub}</p>
-                  <p className="text-[#ffabdd] text-xs font-semibold mt-1.5 group-hover:text-white transition-colors">
+                {/* Book Now CTA at bottom */}
+                <div className="absolute bottom-0 left-0 right-0 p-3 flex justify-center">
+                  <span className="text-[#ffabdd] text-xs font-bold group-hover:text-white transition-colors"
+                    style={{ textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}>
                     Book Now →
-                  </p>
+                  </span>
                 </div>
               </Link>
             ))}
