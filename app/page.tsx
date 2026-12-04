@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { createSupabaseAdminClient } from '@/lib/supabase'
-import { MapPin, Instagram, Facebook, Clock, Crown, Gem, CalendarCheck, ShieldCheck, Heart } from 'lucide-react'
+import { MapPin, Instagram, Facebook, Clock, Crown, Gem, CalendarCheck, ShieldCheck, Heart, Phone } from 'lucide-react'
 
 async function getSettings() {
   try {
@@ -426,9 +426,15 @@ export default async function HomePage() {
                   className="h-14 w-auto object-contain" />
               </div>
               <p className="font-cormorant italic text-[#ffabdd]/70 text-sm mb-1">Luxury Hair. Flawless Finish.</p>
-              <div className="flex items-center gap-1.5 text-white/35 text-xs mb-4">
+              <div className="flex items-center gap-1.5 text-white/35 text-xs mb-1.5">
                 <MapPin size={10} className="text-[#ffabdd]/50" />
                 <span>{location} · By Appointment Only</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-white/35 text-xs mb-4">
+                <Phone size={10} className="text-[#ffabdd]/50" />
+                <a href="tel:+17372572749" className="hover:text-[#ffabdd] transition-colors">
+                  (737) 257-<span className="text-[#ffabdd]/70 font-semibold">BRIZ</span>
+                </a>
               </div>
               <div className="flex gap-2">
                 {[
@@ -480,6 +486,11 @@ export default async function HomePage() {
             {/* Contact */}
             <div>
               <p className="text-[10px] uppercase tracking-widest text-[#ffabdd]/40 mb-4 font-semibold">Stay Connected</p>
+              <a href="tel:+17372572749"
+                className="flex items-center gap-2 text-white/50 hover:text-[#ffabdd] transition-colors mb-4 group">
+                <Phone size={13} className="text-[#ffabdd]/50 group-hover:text-[#ffabdd]" />
+                <span className="text-sm">(737) 257-<span className="text-[#ffabdd]/80 font-semibold">BRIZ</span></span>
+              </a>
               <p className="text-sm text-white/40 mb-5 leading-relaxed">Follow us on social and never miss a new style drop.</p>
               <Link href="/book"
                 className="inline-block bg-[#ffabdd] text-[#1a1a1a] font-bold text-sm px-6 py-3 rounded-full hover:bg-[#c4658f] hover:text-white transition-all">
