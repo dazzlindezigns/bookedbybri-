@@ -47,6 +47,7 @@ const SERVICE_CATEGORIES = [
     label: 'Braids',
     sub: 'Knotless · Box · Stitch · Fulani',
     img: '/service-braids.png',
+    href: '/book?category=braids',
     gradient: 'linear-gradient(135deg, #2a0a1a 0%, #1a0a14 50%, #0f0f0f 100%)',
     glow: 'rgba(196,101,143,0.4)',
   },
@@ -54,6 +55,7 @@ const SERVICE_CATEGORIES = [
     label: 'Wigs',
     sub: 'Custom · Installs · Frontal',
     img: '/service-wigs.png',
+    href: '/book?category=wigs',
     gradient: 'linear-gradient(135deg, #1a0a2a 0%, #120a1a 50%, #0f0f0f 100%)',
     glow: 'rgba(196,101,143,0.35)',
   },
@@ -61,6 +63,7 @@ const SERVICE_CATEGORIES = [
     label: 'Quick Weaves',
     sub: 'Full · Half · Bone Straight',
     img: '/service-quick-weaves.png',
+    href: '/book?category=quick-weaves',
     gradient: 'linear-gradient(135deg, #2a0a20 0%, #1a0a16 50%, #0f0f0f 100%)',
     glow: 'rgba(255,171,221,0.3)',
   },
@@ -68,6 +71,7 @@ const SERVICE_CATEGORIES = [
     label: 'Add-Ons',
     sub: 'Colour · Loc Maintenance · More',
     img: '/service-add-ons.png',
+    href: '/book?category=add-ons',
     gradient: 'linear-gradient(135deg, #1a1a0a 0%, #141010 50%, #0f0f0f 100%)',
     glow: 'rgba(200,204,216,0.25)',
   },
@@ -211,10 +215,10 @@ export default async function HomePage() {
 
           {/* Category cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
-            {SERVICE_CATEGORIES.map(({ label, sub, img, gradient, glow }) => (
+            {SERVICE_CATEGORIES.map(({ label, sub, img, href, gradient, glow }) => (
               <Link
                 key={label}
-                href="/book"
+                href={href}
                 className="group relative rounded-2xl overflow-hidden aspect-[3/4] flex items-end cursor-pointer"
                 style={{ background: gradient, boxShadow: `0 0 30px ${glow}, 0 4px 20px rgba(0,0,0,0.5)` }}
               >
@@ -223,7 +227,7 @@ export default async function HomePage() {
                   src={img}
                   alt={label}
                   fill
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
                 {/* Pink border glow on hover */}

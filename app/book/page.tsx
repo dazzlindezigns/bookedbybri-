@@ -46,6 +46,7 @@ export default function BookPage() {
   const [submitError, setSubmitError] = useState('')
   const [depositAmount, setDepositAmount] = useState(50)
   const [pendingService, setPendingService] = useState<Service | null>(null)
+  const [categoryFilter, setCategoryFilter] = useState<string | null>(null)
   const [braidStyle, setBraidStyle] = useState('')
   const [partShape, setPartShape] = useState('')
   const [modalBraidStyle, setModalBraidStyle] = useState('')
@@ -58,11 +59,14 @@ export default function BookPage() {
         const list = Array.isArray(data) ? data : []
         setServices(list)
         // Pre-select service from URL param and skip to step 2
-        const preId = new URLSearchParams(window.location.search).get('service')
+        const params = new URLSearchParams(window.location.search)
+        const preId = params.get('service')
         if (preId) {
           const match = list.find((s) => s.id === preId)
           if (match) { setSelectedService(match); setStep(2) }
         }
+        const cat = params.get('category')
+        if (cat) setCategoryFilter(cat)
       })
     fetch('/api/settings')
       .then((r) => r.ok ? r.json() : {})
@@ -150,6 +154,22 @@ export default function BookPage() {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
+  const CATEGORY_KEYWORDS: Record<string, string[]> = {
+    braids: ['braid', 'loc', 'twist', 'parts', 'knotless', 'fulani', 'passion'],
+    wigs: ['wig', 'frontal', 'install', 'closure'],
+    'quick-weaves': ['weave', 'quick'],
+    'add-ons': ['add-on', 'addon', 'colour', 'color', 'maintenance', 'treatment', 'deep', 'trim'],
+  }
+  const displayedServices = categoryFilter && CATEGORY_KEYWORDS[categoryFilter]
+    ? services.filter((s) => CATEGORY_KEYWORDS[categoryFilter].some((kw) => s.name.toLowerCase().includes(kw)))
+    : services
+  const categoryLabel: Record<string, string> = {
+    braids: 'Braids',
+    wigs: 'Wigs',
+    'quick-weaves': 'Quick Weaves',
+    'add-ons': 'Add-Ons',
+  }
+
   return (
     <div className="min-h-screen bg-[#f7f5f3] font-sans">
       {/* Sticky header */}
@@ -204,9 +224,20 @@ export default function BookPage() {
         {/* Step 1: Choose Style */}
         {step === 1 && (
           <div>
-            <h2 className="font-cormorant text-3xl font-semibold text-[#1a1a1a] mb-4">Choose a Style</h2>
+            <h2 className="font-cormorant text-3xl font-semibold text-[#1a1a1a] mb-1">
+              {categoryFilter ? categoryLabel[categoryFilter] || 'Choose a Style' : 'Choose a Style'}
+            </h2>
+            {categoryFilter && (
+              <button
+                onClick={() => setCategoryFilter(null)}
+                className="text-xs text-[#c4658f] mb-4 inline-flex items-center gap-1 hover:underline"
+              >
+                ← View all services
+              </button>
+            )}
+            {!categoryFilter && <div className="mb-4" />}
             <div className="grid grid-cols-2 gap-2">
-              {services.map((svc) => {
+              {displayedServices.map((svc) => {
                 const isParts = svc.name.toLowerCase().includes('parts')
                 const isSelected = selectedService?.id === svc.id
                 return (
