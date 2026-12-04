@@ -25,9 +25,11 @@ function initials(name: string) {
 export default function PhonePage() {
   const [number, setNumber] = useState('')
   const [contacts, setContacts] = useState<PersonRecord[]>([])
+  const [myNumber, setMyNumber] = useState<string | null>(null)
 
   useEffect(() => {
     fetch('/api/people').then((r) => r.json()).then((d) => setContacts(Array.isArray(d) ? d : []))
+    fetch('/api/telnyx/config').then((r) => r.json()).then((d) => setMyNumber(d.number || null))
   }, [])
 
   const pressKey = useCallback((digit: string) => {
@@ -46,7 +48,13 @@ export default function PhonePage() {
           {/* My Number */}
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.18em] text-white/25 mb-1">My Number</p>
-            <p className="text-sm font-medium text-white/40">Telnyx number not connected yet</p>
+            {myNumber ? (
+              <p className="text-sm font-medium text-[#ffabdd]">
+                ({myNumber.slice(2,5)}) {myNumber.slice(5,8)}-<span className="font-bold">BRIZ</span>
+              </p>
+            ) : (
+              <p className="text-sm font-medium text-white/40">Telnyx number not connected yet</p>
+            )}
           </div>
 
           {/* Number display */}

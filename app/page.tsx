@@ -46,34 +46,34 @@ const SERVICE_CATEGORIES = [
   {
     label: 'Braids',
     sub: 'Knotless · Box · Stitch · Fulani',
-    img: '/service-braids.png',
     href: '/book?category=braids',
-    gradient: 'linear-gradient(135deg, #2a0a1a 0%, #1a0a14 50%, #0f0f0f 100%)',
-    glow: 'rgba(196,101,143,0.4)',
+    gradient: 'linear-gradient(145deg, #3a0f22 0%, #1e0a14 60%, #0f0a0f 100%)',
+    accent: 'rgba(196,101,143,0.5)',
+    glow: 'rgba(196,101,143,0.35)',
   },
   {
     label: 'Wigs',
     sub: 'Custom · Installs · Frontal',
-    img: '/service-wigs.png',
     href: '/book?category=wigs',
-    gradient: 'linear-gradient(135deg, #1a0a2a 0%, #120a1a 50%, #0f0f0f 100%)',
-    glow: 'rgba(196,101,143,0.35)',
+    gradient: 'linear-gradient(145deg, #2a0a30 0%, #160a1e 60%, #0d0a0f 100%)',
+    accent: 'rgba(255,171,221,0.5)',
+    glow: 'rgba(255,171,221,0.3)',
   },
   {
     label: 'Quick Weaves',
     sub: 'Full · Half · Bone Straight',
-    img: '/service-quick-weaves.png',
     href: '/book?category=quick-weaves',
-    gradient: 'linear-gradient(135deg, #2a0a20 0%, #1a0a16 50%, #0f0f0f 100%)',
-    glow: 'rgba(255,171,221,0.3)',
+    gradient: 'linear-gradient(145deg, #380a28 0%, #1e0a18 60%, #0f0a0e 100%)',
+    accent: 'rgba(196,101,143,0.5)',
+    glow: 'rgba(196,101,143,0.3)',
   },
   {
     label: 'Add-Ons',
     sub: 'Colour · Loc Maintenance · More',
-    img: '/service-add-ons.png',
     href: '/book?category=add-ons',
-    gradient: 'linear-gradient(135deg, #1a1a0a 0%, #141010 50%, #0f0f0f 100%)',
-    glow: 'rgba(200,204,216,0.25)',
+    gradient: 'linear-gradient(145deg, #1e1428 0%, #120a1a 60%, #0a0a0f 100%)',
+    accent: 'rgba(200,204,216,0.4)',
+    glow: 'rgba(200,204,216,0.2)',
   },
 ]
 
@@ -215,29 +215,34 @@ export default async function HomePage() {
 
           {/* Category cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
-            {SERVICE_CATEGORIES.map(({ label, sub, img, href, gradient, glow }) => (
+            {SERVICE_CATEGORIES.map(({ label, sub, href, gradient, accent, glow }) => (
               <Link
                 key={label}
                 href={href}
-                className="group relative rounded-2xl overflow-hidden aspect-[3/4] flex items-end cursor-pointer"
-                style={{ background: gradient, boxShadow: `0 0 30px ${glow}, 0 4px 20px rgba(0,0,0,0.5)` }}
+                className="group relative rounded-2xl overflow-hidden aspect-[3/4] flex flex-col items-center justify-center cursor-pointer"
+                style={{ background: gradient, boxShadow: `0 0 40px ${glow}, 0 4px 20px rgba(0,0,0,0.6)` }}
               >
-                {/* Background image */}
-                <Image
-                  src={img}
-                  alt={label}
-                  fill
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-                {/* Pink border glow on hover */}
-                <div className="absolute inset-0 rounded-2xl border border-[#ffabdd]/20 group-hover:border-[#ffabdd]/60 transition-all duration-300" />
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-[#ffabdd]/0 group-hover:bg-[#ffabdd]/5 transition-all duration-300" />
-                {/* Book Now CTA at bottom */}
-                <div className="absolute bottom-0 left-0 right-0 p-3 flex justify-center">
-                  <span className="text-[#ffabdd] text-xs font-bold group-hover:text-white transition-colors"
-                    style={{ textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}>
+                {/* Radial glow center */}
+                <div className="absolute inset-0 opacity-60 group-hover:opacity-100 transition-opacity duration-500"
+                  style={{ background: `radial-gradient(ellipse at 50% 40%, ${accent} 0%, transparent 65%)` }} />
+                {/* Corner shimmer lines */}
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#ffabdd]/30 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#ffabdd]/20 to-transparent" />
+                {/* Border glow */}
+                <div className="absolute inset-0 rounded-2xl border border-[#ffabdd]/15 group-hover:border-[#ffabdd]/50 transition-all duration-300" />
+
+                {/* Content */}
+                <div className="relative text-center px-4">
+                  <p className="font-cormorant italic text-white font-semibold leading-tight mb-1"
+                    style={{ fontSize: 'clamp(1.4rem, 4vw, 2rem)', textShadow: '0 2px 20px rgba(0,0,0,0.6)' }}>
+                    {label}
+                  </p>
+                  <p className="text-white/40 text-[10px] tracking-widest uppercase leading-relaxed hidden sm:block">{sub}</p>
+                </div>
+
+                {/* Book Now */}
+                <div className="absolute bottom-4 left-0 right-0 flex justify-center">
+                  <span className="text-[#ffabdd]/70 text-xs font-semibold group-hover:text-[#ffabdd] transition-colors tracking-wide">
                     Book Now →
                   </span>
                 </div>
